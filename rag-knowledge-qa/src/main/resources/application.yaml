@@ -1,6 +1,11 @@
 spring:
   application:
     name: rag-knowledge-qa
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rag_knowledge
+    username: postgres
+    password: Zhouhuan061125
+    driver-class-name: org.postgresql.Driver
 
 server:
   port: 8080
