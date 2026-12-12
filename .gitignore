@@ -22,3 +22,14 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# IDEA
+.idea/
+*.iml
+
+# 本地配置，密钥放这里，不会提交
+application-local.yml
+
+# 日志、临时文件
+logs/
+*.log
