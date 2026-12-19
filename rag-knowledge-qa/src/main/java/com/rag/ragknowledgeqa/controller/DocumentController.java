@@ -9,10 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chroma.vectorstore.ChromaVectorStore;
 import org.springframework.ai.vectorstore.SearchRequest;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedReader;
@@ -122,14 +119,21 @@ public class DocumentController {
         }
     }
 
+    /**
+     * 向量检索测试接口
+     */
     @GetMapping("/retrieve")
-    public List<org.springframework.ai.document.Document> retrieveChunk(String query, Integer topK) {
+    public List<org.springframework.ai.document.Document> retrieveChunk(
+            @RequestParam String query,
+            @RequestParam(required = false) Integer topK
+    ) {
         if (topK == null || topK <= 0) {
             topK = 3;
         }
         SearchRequest request = SearchRequest.builder()
                 .query(query)
                 .topK(topK)
+                .similarityThreshold(0.5)
                 .build();
         return chromaVectorStore.similaritySearch(request);
     }
